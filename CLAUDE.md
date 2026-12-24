@@ -78,7 +78,7 @@ All sound lives in `src/game/audio.ts` (`sfx` singleton, synthesized, no files).
 
 ## v2 "Enhanced" mode
 - `src/game/version.ts`: `isV2()`, `setVersion`, `toggleVersion`, `subscribe`; key `hydsea.version`; `?v=1|2` overrides (and persists); default 2. Same save, scenes and flags in both versions, so it flips live (`V`, HUD sparkle button, title toggle).
-- Every v2 effect sits behind `isV2()`; v1 draw paths stay as they were. New procedural art lives in `src/game/art2.ts` (icon bubbles, `drawStudentV2`, Charminar, power lines + pigeons, pines, mist, reflections, puddles, dust shafts, glows, `SplitFlap`, cabin window). Mockups in `design/v2-refs/` are gitignored.
+- Every v2 effect sits behind `isV2()`; v1 draw paths stay as they were. New procedural art lives in `src/game/art2.ts` (effects: icon bubbles, `drawStudentV2`, Charminar, power lines + pigeons, pines, mist, reflections, puddles, dust shafts, glows, `SplitFlap`, cabin window) and `src/game/art3.ts` (set dressing: houses, trees, chai stall, shops, rickshaw, consulate, airport hall, carousel, Bellevue blocks, shelter, bus). In v2 each scene's `drawBackground/drawWorld` early-returns to `...V2` methods; rickshaws and the bus are drawn in `drawForeground` on the road in front of the pavement. Mockups in `design/v2-refs/` are gitignored.
 - Juice: `engine.hitstop(s)`, `camera.shake`, `sfx.stamp/keys/splash/flap/thud/blipRole`. Passport ending is `src/ui/Passport.tsx` (stamps use flags `visaApproved`, `landedSeaTac` (new, set on arrival at Sea-Tac in both versions), `cookCount >= 1`, and the win).
 - Dev: in `npm run dev`, `window.__hs.engine.emit({type:'custom',name:'open',data:{kind:'ending',win:true,fresh:[]}})` opens the ending.
 

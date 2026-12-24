@@ -348,21 +348,20 @@ export function drawMist(ctx: Ctx, ox: number, t: number, y: number, k: number, 
 }
 
 /** Shimmering vertical reflection under a light source on a wet road. */
-export function drawReflection(ctx: Ctx, cx: number, w: number, rgb: string, a: number, t: number, depth = 20): void {
+export function drawReflection(ctx: Ctx, cx: number, w: number, rgb: string, a: number, t: number, depth = 20, y0 = FLOOR + 4): void {
   ctx.save()
   for (let r = 0; r < depth; r += 2) {
     const fade = a * (1 - r / depth)
     const wob = Math.round(Math.sin(t * 2.4 + r * 0.9 + cx * 0.05) * 1.5)
     const ww = Math.max(1, Math.round(w * (1 - r / (depth * 1.6))))
     ctx.fillStyle = `rgba(${rgb}, ${fade.toFixed(3)})`
-    ctx.fillRect(Math.round(cx - ww / 2 + wob), FLOOR + 4 + r, ww, 1)
+    ctx.fillRect(Math.round(cx - ww / 2 + wob), y0 + r, ww, 1)
   }
   ctx.restore()
 }
 
 /** Puddle with sky glint and ripples. */
-export function drawPuddle(ctx: Ctx, cx: number, w: number, t: number, seed: number): void {
-  const y = FLOOR + 7
+export function drawPuddle(ctx: Ctx, cx: number, w: number, t: number, seed: number, y = FLOOR + 7): void {
   ctx.save()
   ctx.fillStyle = 'rgba(40, 52, 68, 0.75)'
   ctx.fillRect(Math.round(cx - w / 2 + 3), y, w - 6, 1)
