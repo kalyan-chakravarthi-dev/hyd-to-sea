@@ -4,6 +4,29 @@ A pixel-art side-scroller about a student's trip from Hyderabad to Seattle: pack
 
 Vite + React + TypeScript + Tailwind. The world is drawn on a 320×180 canvas with procedural art, and every sound is synthesized (Web Audio). No image or audio files.
 
+<p align="center">
+  <img src="docs/screenshots/01-title.jpg" alt="Title screen: HYD to SEA, the student's journey" width="720">
+</p>
+
+## Screenshots
+
+| Act 1: Hyderabad | Visa interview |
+|---|---|
+| <img src="docs/screenshots/02-hyderabad.jpg" alt="The student's bedroom with Mom by the door" width="420"> | <img src="docs/screenshots/03-visa-interview.jpg" alt="Visa interview with composure and time meters" width="420"> |
+
+| Act 2: Flight over the Pacific | Act 3: Rainy Bellevue |
+|---|---|
+| <img src="docs/screenshots/04-flight.jpg" alt="Plane crossing the Pacific as the sky shifts to dusk" width="420"> | <img src="docs/screenshots/05-bellevue.jpg" alt="Bellevue apartment with rain outside the window" width="420"> |
+
+| Fix the off-by-one bug | Technical interview boss |
+|---|---|
+| <img src="docs/screenshots/06-code-terminal.jpg" alt="Python terminal mini-game with a loop bug" width="420"> | <img src="docs/screenshots/07-interview.jpg" alt="Rapid-fire system design question with lives and a timer" width="420"> |
+
+<p align="center">
+  <img src="docs/screenshots/08-mobile.png" alt="Phone layout with on-screen d-pad and action buttons" width="240"><br>
+  <sub>Touch controls on a phone</sub>
+</p>
+
 ## Play
 
 ```bash
