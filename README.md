@@ -27,6 +27,8 @@ Vite + React + TypeScript + Tailwind. The world is drawn on a 320×180 canvas wi
   <sub>Touch controls on a phone</sub>
 </p>
 
+**Play it:** https://hyd-to-sea.vercel.app
+
 ## Play
 
 ```bash
