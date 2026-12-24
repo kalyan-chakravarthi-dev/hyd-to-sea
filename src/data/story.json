@@ -1,0 +1,238 @@
+{
+  "rate": 83,
+  "start": { "inr": 100000, "energy": 100 },
+  "items": {
+    "passport": { "name": "Passport", "desc": "Your ticket to everywhere. Do NOT lose this." },
+    "i20": { "name": "I-20", "desc": "Certificate of eligibility. Staples, folders, three photocopies." },
+    "spice_box": { "name": "Mom's Spice Box", "desc": "Turmeric, cumin, red chilli, and a lot of love. Cooked meals restore extra energy." },
+    "pressure_cooker": { "name": "Pressure Cooker", "desc": "Three whistles and dinner is done. Lets you cook at home and save dollars." },
+    "winter_jacket": { "name": "Winter Jacket", "desc": "Seattle is not Hyderabad. Keeps you warm in the rain." },
+    "orca_card": { "name": "ORCA Transit Card", "desc": "Tap to ride the B Line. Seattle's tap-and-go bus pass." },
+    "leetcode_notes": { "name": "LeetCode Notes", "desc": "300 pages of patterns. More study cards pay off, and the boss round gives bonus hints." },
+    "laptop": { "name": "Laptop", "desc": "Your whole career lives in here." },
+    "textbooks": { "name": "Textbooks", "desc": "Heavy, but you actually read them. DSA +2." },
+    "clothes": { "name": "Clothes", "desc": "Enough outfits for a semester. Without them you buy new ones on arrival." },
+    "bedding": { "name": "Bedding", "desc": "A familiar blanket. Resting restores extra energy." },
+    "shoes": { "name": "Running Shoes", "desc": "Broken in. Sprinting drains less energy." },
+    "pickles": { "name": "Mango Pickle", "desc": "A jar of home. Roommates will love you." },
+    "photo_album": { "name": "Family Photos", "desc": "Proof of strong ties back home. Calms you at the visa interview." }
+  },
+  "packItems": [
+    { "id": "laptop", "weight": 2.5, "required": true, "perk": "Required" },
+    { "id": "winter_jacket", "weight": 2, "required": true, "perk": "Required" },
+    { "id": "pressure_cooker", "weight": 4.5, "perk": "Cook at home, save $" },
+    { "id": "spice_box", "weight": 3, "perk": "Meals restore more energy" },
+    { "id": "leetcode_notes", "weight": 1, "perk": "More study gains, extra hints" },
+    { "id": "textbooks", "weight": 10, "perk": "DSA +2" },
+    { "id": "clothes", "weight": 11, "perk": "Skip a $80 shopping trip" },
+    { "id": "bedding", "weight": 7, "perk": "Rest restores more energy" },
+    { "id": "shoes", "weight": 3, "perk": "Sprint drains less" },
+    { "id": "pickles", "weight": 4, "perk": "Roommate bonus" },
+    { "id": "photo_album", "weight": 1.5, "perk": "Calmer at the visa interview" }
+  ],
+  "npcs": {
+    "mom": {
+      "name": "Mom",
+      "first": "a",
+      "repeat": "r",
+      "flag": "talkedMom",
+      "nodes": {
+        "a": {
+          "text": "Beta, you are really going. Eat on time, wear the jacket, and call me when you land.",
+          "choices": [
+            { "text": "Thanks, Mom. I'll take the spice box.", "next": "b" },
+            { "text": "I'll miss you, Mom.", "next": "c" }
+          ]
+        },
+        "b": { "text": "Good. You cannot live on pizza. Now go, and make us proud.", "effects": { "flag": "momBlessing", "energy": 10 } },
+        "c": { "text": "Come here. Every phone call, I will be waiting. Go, beta.", "effects": { "flag": "momBlessing", "energy": 15 } },
+        "r": { "text": "Call me when you land. And eat on time!" }
+      }
+    },
+    "agent": {
+      "name": "Check-in Agent",
+      "first": "a",
+      "repeat": "r",
+      "flag": "talkedAgent",
+      "nodes": {
+        "a": {
+          "text": "Two bags, under 23 kilos each? You packed like a pro. First time to the US?",
+          "choices": [
+            { "text": "First time. Nervous but excited!", "next": "b" },
+            { "text": "Yes. Any tips for Seattle?", "next": "c" }
+          ]
+        },
+        "b": { "text": "You'll do great. Window seat is yours. Welcome to the journey!", "effects": { "network": 1 } },
+        "c": { "text": "Carry an umbrella you'll never use, and get an ORCA card the first day.", "effects": { "network": 1 } },
+        "r": { "text": "Gate 14. Safe travels!" }
+      }
+    },
+    "customs": {
+      "name": "Customs Officer",
+      "first": "a",
+      "repeat": "r",
+      "flag": "customsDone",
+      "nodes": {
+        "a": {
+          "text": "Purpose of your visit?",
+          "choices": [
+            { "text": "I'm a student. Starting near Bellevue.", "next": "b" },
+            { "text": "Studying computer science.", "next": "b" }
+          ]
+        },
+        "b": {
+          "text": "Welcome to the United States. Your rupees are exchanged: you now have ${usd}. Here is an ORCA card. Enjoy the rain!",
+          "effects": { "convert": true, "item": "orca_card", "day": 1 }
+        },
+        "r": { "text": "You're all set. The exit is that way." }
+      }
+    },
+    "roommate": {
+      "name": "Dev (Roommate)",
+      "first": "a",
+      "repeat": "r",
+      "flag": "talkedRoommate",
+      "nodes": {
+        "a": {
+          "text": "Hey, you must be the new roommate! Rent is due on the 1st. Wait... is that a pressure cooker?",
+          "choices": [
+            { "text": "Biryani tonight, my treat.", "next": "b" },
+            { "text": "Just tired. I'll catch you later.", "next": "c" }
+          ]
+        },
+        "b": { "text": "Best roommate ever. I'll tell the whole building.", "effects": { "network": 2 } },
+        "c": { "text": "No worries. The B Line stop is out the door to your right.", "effects": { "network": 1 } },
+        "r": { "text": "Good luck today. Fix your code, then catch the bus. B Line is on time, rarely." }
+      }
+    },
+    "interviewer": {
+      "name": "Interviewer",
+      "first": "a",
+      "repeat": "a",
+      "nodes": {
+        "a": {
+          "text": "Thanks for coming in. Five rapid rounds: data structures and system design. Ready?",
+          "choices": [{ "text": "Ready.", "next": "end" }]
+        },
+        "end": { "text": "Let's begin.", "then": { "open": "boss" } }
+      }
+    }
+  },
+  "flashcards": [
+    { "q": "Time complexity of binary search?", "type": "choice", "options": ["O(n)", "O(log n)", "O(n log n)"], "answer": 1 },
+    { "q": "Which structure gives O(1) average lookup by key?", "type": "type", "accept": ["hash map", "hashmap", "hash table", "dictionary", "dict"] },
+    { "q": "BFS uses which data structure?", "type": "choice", "options": ["Stack", "Queue", "Heap"], "answer": 1 },
+    { "q": "Worst-case time of quicksort?", "type": "choice", "options": ["O(n^2)", "O(n log n)", "O(n)"], "answer": 0 },
+    { "q": "DFS is usually implemented with a recursion call stack or an explicit what?", "type": "type", "accept": ["stack"] },
+    { "q": "Sliding window is best for what kind of problem?", "type": "choice", "options": ["Contiguous subarrays", "Graph cycles", "Tree depth"], "answer": 0 },
+    { "q": "Space complexity of merge sort?", "type": "choice", "options": ["O(1)", "O(n)", "O(log n)"], "answer": 1 },
+    { "q": "A min-heap gives the smallest item in what time?", "type": "choice", "options": ["O(1)", "O(log n)", "O(n)"], "answer": 0 }
+  ],
+  "visa": {
+    "seconds": 10,
+    "startPulse": 45,
+    "questions": [
+      {
+        "q": "Why do you want to study in the United States?",
+        "answers": [
+          { "t": "The program matches my career plan.", "cred": 1, "pulse": -5 },
+          { "t": "Everyone I know is going.", "cred": 0, "pulse": 15 },
+          { "t": "To earn dollars and settle there.", "cred": -1, "pulse": 20 }
+        ]
+      },
+      {
+        "q": "Who is paying for your studies?",
+        "answers": [
+          { "t": "My parents. Here are the bank statements.", "cred": 1, "pulse": -5 },
+          { "t": "A loan, I think. Not sure how much.", "cred": 0, "pulse": 12 },
+          { "t": "A friend will help me.", "cred": -1, "pulse": 20 }
+        ]
+      },
+      {
+        "q": "What will you do after you graduate?",
+        "answers": [
+          { "t": "Apply my skills in a role back home.", "cred": 1, "pulse": -5 },
+          { "t": "I'll see what happens.", "cred": 0, "pulse": 10 },
+          { "t": "Stay abroad forever.", "cred": -1, "pulse": 20 }
+        ]
+      },
+      {
+        "q": "Do you have family ties in India?",
+        "answers": [
+          { "t": "Yes. My parents and sister in Hyderabad.", "cred": 1, "pulse": -8 },
+          { "t": "Some relatives, I guess.", "cred": 0, "pulse": 10 },
+          { "t": "Not really.", "cred": -1, "pulse": 18 }
+        ]
+      }
+    ]
+  },
+  "code": {
+    "file": "sum_first_n.py",
+    "lines": [
+      "def sum_first_n(nums, n):",
+      "    total = 0",
+      "    {BUG}",
+      "        total += nums[i]",
+      "    return total"
+    ],
+    "buggy": { "from": 1, "toPlus": 0 },
+    "options": [
+      { "text": "for i in range(1, n):", "from": 1, "toPlus": 0 },
+      { "text": "for i in range(0, n):", "from": 0, "toPlus": 0 },
+      { "text": "for i in range(n + 1):", "from": 0, "toPlus": 1 },
+      { "text": "for i in range(1, n + 1):", "from": 1, "toPlus": 1 }
+    ],
+    "tests": [
+      { "nums": [3, 1, 4, 1, 5], "n": 3, "expect": 8 },
+      { "nums": [10, 20, 30], "n": 2, "expect": 30 },
+      { "nums": [7], "n": 1, "expect": 7 }
+    ]
+  },
+  "boss": {
+    "seconds": 14,
+    "questions": [
+      {
+        "tag": "DSA",
+        "q": "Find two numbers in an array that add up to a target. Best time complexity?",
+        "options": ["O(n) with a hash map", "O(n^2) nested loops", "O(n log n) only with sorting", "Impossible without recursion"],
+        "answer": 0
+      },
+      {
+        "tag": "DSA",
+        "q": "Shortest path in an unweighted graph?",
+        "options": ["DFS", "BFS", "Binary search", "Quicksort"],
+        "answer": 1
+      },
+      {
+        "tag": "System design",
+        "q": "A read-heavy API is slow. What do you add first?",
+        "options": ["More database writes", "A cache in front of the database", "A bigger font size", "A second login page"],
+        "answer": 1
+      },
+      {
+        "tag": "DSA",
+        "q": "Detect a cycle in a linked list with O(1) extra space?",
+        "options": ["Store every node in a set", "Fast and slow pointers", "Sort the list", "Reverse it twice"],
+        "answer": 1
+      },
+      {
+        "tag": "System design",
+        "q": "How do you stop one client from flooding your API?",
+        "options": ["Rate limiting", "Disable logging", "Add more comments", "Restart nightly"],
+        "answer": 0
+      },
+      {
+        "tag": "DSA",
+        "q": "Top K frequent elements: which structure fits?",
+        "options": ["Stack", "Heap of size K", "Trie", "Segment tree"],
+        "answer": 1
+      },
+      {
+        "tag": "System design",
+        "q": "Your service must survive a server crash. Best step?",
+        "options": ["Run several instances behind a load balancer", "Pray", "Buy a faster laptop", "Turn off monitoring"],
+        "answer": 0
+      }
+    ]
+  }
+}

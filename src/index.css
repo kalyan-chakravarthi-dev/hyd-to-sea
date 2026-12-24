@@ -1,0 +1,332 @@
+@import "tailwindcss";
+@import "@fontsource/press-start-2p/400.css";
+@import "@fontsource/vt323/400.css";
+
+/* ---------------------------------------------------------------
+   UI tokens. One frame for the whole game; the accent and the dark
+   surface tint follow the current act (data-act on the root).
+   --------------------------------------------------------------- */
+:root,
+[data-act="act1"] {
+  --ui-bg: #1c130d;
+  --ui-panel2: #2d2016;
+  --ui-ink: #f6efe2;
+  --ui-dim: #dcc9ad;
+  --ui-accent: #ffc15e;
+  --ui-good: #8fe3a6;
+  --ui-bad: #ff8f7a;
+  --ui-shadow: rgba(0, 0, 0, 0.55);
+}
+[data-act="act2"] {
+  --ui-bg: #11142b;
+  --ui-panel2: #1d2246;
+  --ui-dim: #c3cbe6;
+  --ui-accent: #aebcff;
+}
+[data-act="act3"] {
+  --ui-bg: #10171e;
+  --ui-panel2: #1a2833;
+  --ui-dim: #c1d0dc;
+  --ui-accent: #8fd0ff;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #120b1c;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+body {
+  font-family: "VT323", monospace;
+  font-size: 22px;
+  color: var(--ui-ink);
+  -webkit-font-smoothing: none;
+}
+
+.c-accent { color: var(--ui-accent); }
+.c-dim { color: var(--ui-dim); }
+.c-good { color: var(--ui-good); }
+.c-bad { color: var(--ui-bad); }
+.bg-surface { background: var(--ui-bg); }
+.bg-surface-2 { background: var(--ui-panel2); }
+.border-ink { border-color: var(--ui-ink); }
+.border-ink-dim { border-color: color-mix(in srgb, var(--ui-ink) 30%, transparent); }
+
+/* ---- surfaces */
+.px-panel {
+  background: var(--ui-bg);
+  color: var(--ui-ink);
+  border: 3px solid var(--ui-ink);
+  box-shadow: 4px 4px 0 var(--ui-shadow);
+}
+
+.px-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ui-panel2);
+  color: var(--ui-ink);
+  border: 2px solid var(--ui-ink);
+  padding: 6px 12px;
+  box-shadow: 3px 3px 0 var(--ui-shadow);
+  cursor: pointer;
+  min-height: 44px;
+  text-align: left;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.1;
+  transition: background-color 120ms ease-out, transform 80ms ease-out, box-shadow 80ms ease-out;
+}
+.px-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ui-accent) 16%, var(--ui-panel2));
+}
+.px-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ui-shadow);
+}
+.px-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.px-btn.is-on {
+  background: var(--ui-accent);
+  color: var(--ui-bg);
+  border-color: var(--ui-accent);
+}
+.px-btn.is-quiet {
+  background: var(--ui-bg);
+  color: var(--ui-accent);
+  border-color: var(--ui-accent);
+}
+.px-btn.icon-btn {
+  justify-content: center;
+  padding: 0;
+  min-width: 44px;
+}
+.px-btn.primary {
+  background: var(--ui-accent);
+  color: var(--ui-bg);
+  border-color: var(--ui-accent);
+}
+.px-btn.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ui-accent) 80%, white);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+/* ---- browser surfaces, themed */
+::selection {
+  background: var(--ui-accent);
+  color: var(--ui-bg);
+}
+input {
+  caret-color: var(--ui-accent);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-accent) var(--ui-bg);
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ui-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ui-accent);
+  border: 2px solid var(--ui-bg);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- type scale: Press Start 2P only at crisp 8px multiples; VT323 for everything you read */
+.t-title {
+  font-family: "Press Start 2P", monospace;
+  font-size: 16px;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+.t-display {
+  font-family: "Press Start 2P", monospace;
+  font-size: 24px;
+  line-height: 32px;
+  text-transform: uppercase;
+}
+.t-label {
+  font-size: 19px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.t-body {
+  font-size: 25px;
+  line-height: 1.12;
+}
+.t-small {
+  font-size: 20px;
+  line-height: 1.1;
+}
+.t-btn {
+  font-size: 22px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* selected / primary buttons: keep the number chip readable */
+.px-btn.is-on .kbd-hint,
+.px-btn.primary .kbd-hint {
+  color: var(--ui-bg);
+  border-color: var(--ui-bg);
+}
+.px-btn.is-on .c-accent,
+.px-btn.primary .c-accent {
+  color: var(--ui-bg);
+}
+
+/* keyboard hints are noise on touch devices */
+@media (pointer: coarse) {
+  .kbd-hint {
+    display: none;
+  }
+  .px-btn {
+    min-height: 48px;
+  }
+  .px-btn.icon-btn {
+    min-width: 48px;
+  }
+}
+
+/* short viewports (phones in landscape): spend pixels on content */
+@media (max-height: 560px) {
+  .t-body {
+    font-size: 22px;
+  }
+  .modal-body {
+    padding: 8px !important;
+  }
+  .modal-head {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+}
+
+@keyframes px-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.blink {
+  animation: px-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- touch controls: docked under the game in portrait, floating in the side gutters in landscape */
+.touch-pad {
+  --tp: clamp(60px, 19vw, 80px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+  background: var(--ui-bg);
+  border-top: 4px solid var(--ui-ink);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.touch-pad.is-dimmed {
+  opacity: 0.35;
+}
+.tp-dpad {
+  display: flex;
+  gap: 8px;
+  touch-action: none;
+}
+.tp-actions {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 8px;
+}
+.tp-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: var(--tp);
+  height: var(--tp);
+  background: var(--ui-panel2);
+  color: var(--ui-ink);
+  border: 2px solid var(--ui-ink);
+  box-shadow: 3px 3px 0 var(--ui-shadow);
+  font-family: inherit;
+  touch-action: none;
+  cursor: pointer;
+}
+.tp-dpad .tp-btn {
+  width: calc(var(--tp) * 1.1);
+  height: calc(var(--tp) * 1.1);
+  color: var(--ui-accent);
+}
+.tp-btn.is-down {
+  background: var(--ui-accent);
+  color: var(--ui-bg);
+  border-color: var(--ui-accent);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ui-shadow);
+}
+@media (orientation: landscape) {
+  .touch-pad {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    background: transparent;
+    border: 0;
+    pointer-events: none;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  }
+  .touch-pad.is-dimmed {
+    visibility: hidden;
+  }
+  .tp-dpad,
+  .tp-actions {
+    pointer-events: auto;
+  }
+  .touch-pad {
+    --tp: 60px;
+  }
+  .tp-btn {
+    background: color-mix(in srgb, var(--ui-panel2) 78%, transparent);
+  }
+  .tp-btn .t-btn {
+    font-size: 18px;
+  }
+}
+
+/* phones in landscape: the canvas sits between the two control clusters instead of under them */
+@media (orientation: landscape) and (max-height: 560px) {
+  .play-touch {
+    padding-inline: 146px;
+  }
+}
