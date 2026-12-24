@@ -24,6 +24,8 @@ export interface Interactable {
  */
 export abstract class WalkScene implements Scene {
   protected abstract readonly worldW: number
+  /** v2: the world is a row of fixed screens (one painted backdrop each) instead of a smooth scroll. */
+  protected pagedV2 = false
   protected player: Body
   protected solids: Rect[] = []
   protected things: Interactable[] = []
@@ -84,6 +86,19 @@ export abstract class WalkScene implements Scene {
   teleport(x: number): void {
     this.player.x = x
     this.engine.camera.snap(this.player, this.worldW, VIEW_H)
+    this.applyPage()
+  }
+
+  /** Index of the painted screen the player is standing in. */
+  protected get page(): number {
+    const last = Math.max(0, Math.floor((this.worldW - 1) / VIEW_W))
+    return Math.max(0, Math.min(last, Math.floor((this.player.x + this.player.w / 2) / VIEW_W)))
+  }
+
+  protected applyPage(): void {
+    if (!(isV2() && this.pagedV2)) return
+    this.engine.camera.x = this.page * VIEW_W
+    this.engine.camera.y = 0
   }
 
   // ---- Scene
@@ -92,6 +107,7 @@ export abstract class WalkScene implements Scene {
     this.solids.push({ x: -40, y: FLOOR, w: 4000, h: 60 })
     this.onEnter(engine)
     engine.camera.snap(this.player, this.worldW, VIEW_H)
+    this.applyPage()
   }
 
   update(dt: number, engine: Engine): void {
@@ -132,6 +148,7 @@ export abstract class WalkScene implements Scene {
     this.rain?.update(dt)
     this.tick(dt, engine)
     engine.camera.follow(this.player, this.worldW, VIEW_H, dt)
+    this.applyPage()
   }
 
   private v2Particles(dt: number, engine: Engine, tired: boolean): void {

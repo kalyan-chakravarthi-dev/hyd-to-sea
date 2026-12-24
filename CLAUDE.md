@@ -4,7 +4,7 @@ A playable 2D pixel-art side-scroller RPG. A student travels from Hyderabad to S
 
 ## Stack
 - Vite + React + TypeScript + Tailwind CSS
-- Game world: HTML5 Canvas with **procedural pixel art only** (no external image URLs, no asset downloads)
+- Game world: HTML5 Canvas. Classic (v1) is **procedural pixel art only**. Enhanced (v2) uses painted 640x360 scene backdrops bundled in `src/assets/scenes/` (no external image URLs, no runtime downloads); characters, props and effects are still drawn in code.
 - Audio: Web Audio API synthesized sounds only (no audio files)
 - Persistence: `localStorage` (progress, unlocked endings, inventory)
 
@@ -102,3 +102,4 @@ Project skills are in `.claude/skills/`; `impeccable` and `ui-ux-pro-max` are in
 - Works with keyboard and touch.
 - `vercel.json` present; `README.md` covers controls and Vercel deployment.
 - **Hi-res canvas:** in v2 the backing store is 640x360 and the engine sets `ctx.setTransform(2,0,0,2,0,0)` before each render, so scene code still uses 320x180 logical units (`VIEW_W/VIEW_H`) and may use half pixels. Classic stays 320x180. `engine.syncResolution()` swaps on the fly; `fit()` fills the container in v2. `src/game/art4.ts` is the HD character rig (`drawPersonHD`, poses stand/cook/sit/read, `hb/hellipse/hline` helpers); `drawPerson` delegates to it in v2 and `PersonLook.hd` carries per-character style.
+- **Painted backdrops (v2):** `src/game/backdrops.ts` loads `src/assets/scenes/*.jpg` (640x360, made from the mockups with the characters removed; the apartment is 640x265 and letterboxed). In v2 the scenes that use them (`pagedV2 = true`: India, Airport, Bellevue) are a row of fixed 320-wide screens: `WalkScene.applyPage()` snaps the camera to the screen the player is on, and `worldW` is a multiple of 320 (India 3 screens: bedroom | street | consulate; Bellevue 2: apartment | bus stop; Airport 1 per stage). Hot spots (`makeThings()`) have separate v1/v2 positions that line up with the paintings and are rebuilt when the version flips. Characters behind counters are clipped at the counter top (`behind()` in IndiaScene). `drawRickshawHD` and `drawCoffeeCartHD` are in `art4.ts`. The 2688x1512 originals sit in `images/` (gitignored); to change the art, resize a new one to 640x360 JPEG into `src/assets/scenes/`. Title, interview and ending are unchanged.

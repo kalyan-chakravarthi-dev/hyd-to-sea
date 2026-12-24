@@ -282,3 +282,114 @@ export function drawPersonHD(ctx: Ctx, x: number, y: number, look: PersonLook, f
   }
   ctx.restore()
 }
+
+// ---------------------------------------------------------------- auto-rickshaw
+
+const DRIVER: PersonLook = { skin: '#b9794f', hair: '#14100c', shirt: '#8a8a58', pants: '#5a5a40', hd: { shoe: '#2a2018' } }
+
+/** Hyderabad auto-rickshaw in the painted-street style (yellow hood, green body). x = left edge, base = ground. */
+export function drawRickshawHD(ctx: Ctx, x: number, base: number, t: number, dir: 1 | -1): void {
+  ctx.save()
+  ctx.translate(Math.round(x), base)
+  if (dir === -1) {
+    ctx.translate(66, 0)
+    ctx.scale(-1, 1)
+  }
+  const wob = Math.sin(t * 24 + x * 0.1) * 0.25 // engine rattle
+  // exhaust puffs trail behind (left when facing right)
+  for (let i = 0; i < 4; i++) {
+    const k = ((t * 0.9 + i * 0.25) % 1)
+    ctx.fillStyle = `rgba(214, 214, 220, ${(0.38 * (1 - k)).toFixed(2)})`
+    hellipse(ctx, -2 - k * 14, -4 - k * 5, 1.5 + k * 2.5, 1.2 + k * 1.8, ctx.fillStyle as string)
+  }
+  ctx.translate(0, wob)
+  // rear wheel
+  const wheel = (cx: number, r: number): void => {
+    hellipse(ctx, cx, -r, r + 0.5, r + 0.5, '#101014')
+    hellipse(ctx, cx, -r, r - 1.5, r - 1.5, '#2a2a30')
+    hellipse(ctx, cx, -r, r * 0.45, r * 0.45, '#9a9aa6')
+    const a = t * 14
+    hline(ctx, cx, -r, cx + Math.cos(a) * (r - 2), -r + Math.sin(a) * (r - 2), 0.5, '#6a6a74')
+  }
+  wheel(15, 7)
+  // green body
+  hb(ctx, 4, -23, 46, 13, '#0e3a20')
+  hb(ctx, 5, -22.5, 44, 11.5, '#2a8f4a')
+  hb(ctx, 5, -22.5, 44, 2, '#46b266')
+  hb(ctx, 5, -13, 44, 1.5, '#1d6a37')
+  hellipse(ctx, 50, -14, 6.5, 8, '#2a8f4a') // rounded nose
+  hellipse(ctx, 50, -15, 4, 5.5, '#46b266')
+  // dark seat + interior
+  hb(ctx, 8, -30, 24, 8, '#143a24')
+  hb(ctx, 8, -23.5, 22, 3, '#2a2420')
+  // driver, a little smaller so head and shoulders sit under the hood
+  ctx.save()
+  ctx.translate(35, -36)
+  ctx.scale(0.72, 0.72)
+  drawPersonHD(ctx, 0, 0, DRIVER, 1, 0, false, { pose: 'sit', seatH: 6, t })
+  ctx.restore()
+  hb(ctx, 4, -24, 48, 2, '#0e3a20') // body panel in front of the driver
+  hb(ctx, 5, -23, 46, 1, '#2a8f4a')
+  // posts + yellow hood (flat arch with a front visor)
+  hb(ctx, 5.5, -34, 1, 11, '#1a1a1e')
+  hb(ctx, 47.5, -34, 1, 11, '#1a1a1e')
+  hellipse(ctx, 29, -35.5, 26, 3.5, '#9a7a14')
+  hb(ctx, 4, -36, 50, 3.5, '#9a7a14')
+  hellipse(ctx, 29, -36.5, 25, 3, '#f2c92e')
+  hb(ctx, 5, -36.5, 48, 2.5, '#f2c92e')
+  hb(ctx, 8, -38, 34, 1, '#ffe36a')
+  hline(ctx, 52, -35, 58, -28, 2, '#9a7a14')
+  hline(ctx, 52, -35.5, 57.5, -29, 1.2, '#f2c92e')
+  // windshield
+  hline(ctx, 56, -30, 57, -23, 1.2, 'rgba(180, 225, 245, 0.6)')
+  // headlamp + front wheel
+  hb(ctx, 56, -20, 2, 2.5, '#fff0b0')
+  wheel(55, 6)
+  ctx.restore()
+}
+
+// ---------------------------------------------------------------- coffee cart
+
+/** Rainy-street coffee cart (blue awning, espresso machine, warm lantern). x = left edge, base = ground. */
+export function drawCoffeeCartHD(ctx: Ctx, x: number, base: number, t: number): void {
+  ctx.save()
+  ctx.translate(Math.round(x), base)
+  // wheels
+  hellipse(ctx, 8, -3, 3.5, 3.5, '#101418')
+  hellipse(ctx, 8, -3, 1.5, 1.5, '#7a8590')
+  hellipse(ctx, 40, -3, 3.5, 3.5, '#101418')
+  hellipse(ctx, 40, -3, 1.5, 1.5, '#7a8590')
+  // counter body
+  hb(ctx, 2, -24, 44, 20, '#1b232c')
+  hb(ctx, 3, -23, 42, 18, '#3a4a5a')
+  hb(ctx, 3, -23, 42, 2, '#566a7e')
+  hb(ctx, 6, -18, 16, 10, '#2c3a48')
+  hb(ctx, 26, -18, 16, 10, '#2c3a48')
+  hb(ctx, 0, -26, 48, 3, '#d8dde4') // counter top
+  hb(ctx, 0, -26, 48, 0.5, '#ffffff')
+  // espresso machine + cups
+  hb(ctx, 8, -37, 14, 11, '#1b1f26')
+  hb(ctx, 9, -36, 12, 9, '#8a96a4')
+  hb(ctx, 10, -35, 10, 2, '#b8c2cc')
+  hb(ctx, 12, -30, 6, 3, '#2a2f38')
+  hb(ctx, 26, -30, 4, 4, '#f2efe4')
+  hb(ctx, 32, -30, 4, 4, '#f2efe4')
+  // posts and striped awning
+  hb(ctx, 1, -50, 1.5, 24, '#1b232c')
+  hb(ctx, 45.5, -50, 1.5, 24, '#1b232c')
+  for (let i = 0; i < 12; i++) hb(ctx, 0 + i * 4, -53, 4, 6, i % 2 ? '#e8eef4' : '#2f7fd0')
+  hb(ctx, 0, -47, 48, 1, '#164a86')
+  for (let i = 0; i < 12; i++) hb(ctx, 0 + i * 4, -47, 4, 1.5, i % 2 ? '#c8d2dc' : '#2569b0')
+  // lantern glow
+  const fl = 0.85 + Math.sin(t * 7) * 0.08
+  hb(ctx, 23, -45, 2, 4, '#ffd98a')
+  ctx.fillStyle = `rgba(255, 210, 130, ${(0.18 * fl).toFixed(3)})`
+  hellipse(ctx, 24, -42, 12, 9, ctx.fillStyle as string)
+  // steam
+  for (let i = 0; i < 3; i++) {
+    const k = (t * 0.7 + i / 3) % 1
+    ctx.fillStyle = `rgba(230, 236, 244, ${(0.45 * (1 - k)).toFixed(2)})`
+    hellipse(ctx, 15 + Math.sin(k * 6 + i) * 1.5, -38 - k * 10, 1.2 + k, 1.2 + k, ctx.fillStyle as string)
+  }
+  ctx.restore()
+}
