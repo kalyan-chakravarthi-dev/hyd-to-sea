@@ -5,10 +5,14 @@ A pixel-art side-scroller about a student's trip from Hyderabad to Seattle: pack
 Vite + React + TypeScript + Tailwind. The world is drawn on a 320×180 canvas with procedural art, and every sound is synthesized (Web Audio). No image or audio files.
 
 <p align="center">
-  <img src="docs/screenshots/01-title.jpg" alt="Title screen: HYD to SEA, the student's journey" width="720">
+  <img src="docs/gameplay.gif" alt="Gameplay: walking through Hyderabad, the visa interview, and fixing a bug in rainy Bellevue" width="720">
 </p>
 
 ## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/01-title.jpg" alt="Title screen: HYD to SEA, the student's journey" width="420">
+</p>
 
 | Act 1: Hyderabad | Visa interview |
 |---|---|
