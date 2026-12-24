@@ -4,6 +4,8 @@
  * Pure game logic: React only mounts the canvas and listens to events.
  */
 
+import { isV2 } from './version'
+
 export const VIEW_W = 320
 export const VIEW_H = 180
 const STEP = 1 / 60
@@ -372,6 +374,8 @@ export class Engine {
   private fadeDir: 0 | 1 | -1 = 0
   private pendingScene: string | null = null
   private hitstopT = 0
+  /** v2 renders at 2x the physical pixels (640x360) while scenes keep 320x180 logical units. */
+  hires = false
 
   constructor() {
     this.canvas = document.createElement('canvas')
@@ -478,6 +482,17 @@ export class Engine {
     this.listeners.forEach((l) => l(e))
   }
 
+  /** Switch the backing store between 320x180 (Classic) and 640x360 (Enhanced). */
+  private syncResolution(): void {
+    const want = isV2()
+    if (want === this.hires) return
+    this.hires = want
+    this.canvas.width = want ? VIEW_W * 2 : VIEW_W
+    this.canvas.height = want ? VIEW_H * 2 : VIEW_H
+    this.ctx.imageSmoothingEnabled = false
+    this.fit()
+  }
+
   // -- sizing: integer scale so pixels stay crisp
 
   fit(): void {
@@ -487,10 +502,14 @@ export class Engine {
     if (w === 0 || h === 0) return
     const dpr = window.devicePixelRatio || 1
     // Prefer integer multiples of the device pixel grid; fall back to fractional on tiny screens.
-    let scale = Math.floor(Math.min(w / VIEW_W, h / VIEW_H) * dpr) / dpr
-    if (scale < 1) scale = Math.min(w / VIEW_W, h / VIEW_H)
-    this.canvas.style.width = `${VIEW_W * scale}px`
-    this.canvas.style.height = `${VIEW_H * scale}px`
+    const cw = this.canvas.width
+    const ch = this.canvas.height
+    const ideal = Math.min(w / cw, h / ch)
+    let scale = Math.floor(ideal * dpr) / dpr
+    // keep a whole number of device pixels per canvas pixel unless that would shrink the game a lot
+    if (scale < 1 || this.hires) scale = ideal // 640x360 is fine-grained: fill the space instead
+    this.canvas.style.width = `${cw * scale}px`
+    this.canvas.style.height = `${ch * scale}px`
   }
 
   // -- loop
@@ -522,6 +541,9 @@ export class Engine {
       this.stepFade(STEP)
       this.acc -= STEP
     }
+    this.syncResolution()
+    const k = this.hires ? 2 : 1
+    this.ctx.setTransform(k, 0, 0, k, 0, 0)
     if (this.scene) this.scene.render(this.ctx, this)
     if (this.fade > 0) {
       this.ctx.fillStyle = `rgba(10, 6, 16, ${Math.min(1, this.fade)})`

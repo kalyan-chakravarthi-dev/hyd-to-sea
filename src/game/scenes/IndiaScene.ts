@@ -160,7 +160,7 @@ export class IndiaScene extends WalkScene {
     box(ctx, sx(828), FLOOR - 52, 54, 7, '#27395c')
     drawText(ctx, 'CONSULATE', sx(832), FLOOR - 51, '#f6e7b4')
     drawGuardBooth(ctx, sx(904), FLOOR, t)
-    drawPerson(ctx, sx(802), FLOOR - 32, { skin: '#b9794f', hair: '#14100c', shirt: '#8a8a58', pants: '#6a6a42' }, 1, 0, false)
+    drawPerson(ctx, sx(802), FLOOR - 32, { skin: '#b9794f', hair: '#14100c', shirt: '#8a8a58', pants: '#6a6a42', hd: { hair: 'cap', hat: '#8a8a58', badge: true, beard: true, shoe: '#14100c' } }, 1, 0, false)
     drawPerson(ctx, sx(884), FLOOR - 32, OFFICER, 1, 0, false)
     for (let i = 0; i < 4; i++) drawPerson(ctx, sx(912 + i * 18) - (i === 0 ? 0 : 0), FLOOR - 32, QUEUE_LOOKS[i], -1, 0, false)
     drawStanchions(ctx, [906, 926, 946, 966, 986].map(sx), FLOOR)

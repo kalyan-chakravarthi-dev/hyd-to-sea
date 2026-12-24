@@ -78,3 +78,5 @@ Progress and unlocked endings save in your browser (`localStorage`).
 ## License
 
 [MIT](LICENSE)
+
+Enhanced mode renders at 640x360 with detailed characters; Classic keeps the original 320x180 look.

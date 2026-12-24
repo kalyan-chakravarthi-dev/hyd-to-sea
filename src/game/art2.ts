@@ -3,7 +3,8 @@
  * no images and no ctx.fillText. Called only from behind isV2() checks.
  */
 import { VIEW_H, VIEW_W } from './engine'
-import { FLOOR, box, lerpColor, rng, drawPerson, type Ctx, type PersonLook } from './art'
+import { FLOOR, STUDENT, box, rng, type Ctx, type PersonLook } from './art'
+import { drawPersonHD } from './art4'
 import { drawText, textWidth } from './pixelFont'
 
 // ---------------------------------------------------------------- icon bubbles
@@ -94,94 +95,21 @@ export interface StudentOpts {
   t: number
 }
 
-/** Student on the 10x16 @2x grid: glasses, tufty hair, straps; tired slump; winter jacket. */
+/** The student: high-resolution rig with glasses, tired slump and sweat, winter jacket. */
 export function drawStudentV2(ctx: Ctx, x: number, y: number, facing: 1 | -1, frame: number, moving: boolean, o: StudentOpts): void {
-  ctx.save()
-  ctx.translate(Math.round(x), Math.round(y))
-  ctx.scale(2, 2)
-  const f = facing
-  const bob = moving && (frame === 1 || frame === 3) ? -1 : 0
-  const lean = o.tired ? 1 : 0 // head and shoulders droop forward
-  const hy = bob + (o.tired ? 1 : 0)
-  const lx = lean * f
-  const skin = '#c68a5a'
-  const hair = '#1c120c'
-  const pants = '#222b44'
-  const shirt = o.cold ? '#1d2740' : '#2f7fb5'
-  // backpack
-  box(ctx, f === 1 ? -2 : 9, 5 + bob, 3, 6, '#d9532b')
-  box(ctx, f === 1 ? -2 : 9, 5 + bob, 3, 1, '#f08a4b')
-  box(ctx, f === 1 ? -1 : 9, 8 + bob, 2, 2, '#a83c1c')
-  // legs + shoes
-  const swing = moving ? [0, 2, 0, -2][frame % 4] : 0
-  box(ctx, 2 + swing, 11, 3, 5, pants)
-  box(ctx, 5 - swing, 11, 3, 5, pants)
-  box(ctx, 2 + swing, 15, 3, 1, '#6b3f1d')
-  box(ctx, 5 - swing, 15, 3, 1, '#6b3f1d')
-  box(ctx, f === 1 ? 4 + swing : 2 + swing, 15, 1, 1, '#241a12')
-  // torso
-  box(ctx, 1 + lx, 5 + bob + (o.tired ? 1 : 0), 8, o.tired ? 5 : 6, shirt)
-  if (o.cold) {
-    box(ctx, 1, 5 + bob, 8, 7, '#1d2740') // down jacket reaches the hips
-    box(ctx, 1, 8 + bob, 8, 1, '#2b3a5e') // puffer seam
-    box(ctx, 1, 11 + bob, 8, 1, '#2b3a5e')
-    box(ctx, 2, 4 + bob, 6, 2, '#33446e') // hood / collar bunched
-    box(ctx, f === 1 ? 6 : 3, 6 + bob, 1, 6, '#4a5c8c') // zipper
-  }
-  // front arm
-  box(ctx, f === 1 ? 7 : 0, 6 + bob + (moving ? frame % 2 : 0), 2, 4, lerpColor(shirt, '#000000', 0.22))
-  box(ctx, f === 1 ? 7 : 0, 9 + bob + (moving ? frame % 2 : 0), 2, 1, skin)
-  // head
-  box(ctx, 2 + lx, hy, 6, 5, skin)
-  box(ctx, 2 + lx, hy, 6, 2, hair)
-  box(ctx, 3 + lx, hy - 1, 2, 1, hair) // tuft
-  box(ctx, f === 1 ? 2 + lx : 7 + lx, hy + 2, 1, 2, hair) // back-of-head hair
-  // glasses: dark rim, light lens glint, temple arm
-  const gx = (f === 1 ? 5 : 2) + lx
-  box(ctx, gx, hy + 2, 3, 2, '#0d0d12')
-  if (o.tired) {
-    box(ctx, gx + 1, hy + 3, 1, 1, '#6aa0c8') // half-closed lens
-  } else {
-    box(ctx, gx + 1, hy + 2, 1, 1, '#bfe6ff')
-    box(ctx, gx + (f === 1 ? 2 : 0), hy + 3, 1, 1, '#1a1410') // pupil
-  }
-  box(ctx, f === 1 ? gx - 1 : gx + 3, hy + 2, 1, 1, '#0d0d12')
-  if (o.tired) {
-    // sweat bead slides down the temple
-    const k = Math.floor(o.t * 3) % 3
-    box(ctx, f === 1 ? 8 + lx : 1 + lx, hy + 1 + k, 1, 2, '#8fd0ff')
-  }
-  ctx.restore()
+  drawPersonHD(ctx, x, y, STUDENT, facing, frame, moving, { tired: o.tired, cold: o.cold, t: o.t })
 }
 
 // ---------------------------------------------------------------- roommate poses
 
-/** Roommate at the stove: standing, one arm stirring a spoon in the pot. (x,y)=top-left of the 20x32 sprite. */
+/** Roommate at the stove: one arm stirring a spoon in the pot. (x,y)=top-left of the 20x32 box. */
 export function drawCook(ctx: Ctx, x: number, y: number, look: PersonLook, t: number): void {
-  drawPerson(ctx, x, y, look, 1, 0, false)
-  const s = Math.round(Math.sin(t * 5) * 2)
-  box(ctx, x + 12, y + 14, 8, 3, look.skin) // forearm out to the pot
-  box(ctx, x + 18 + s, y + 8, 1, 10, '#a8743f') // spoon
-  box(ctx, x + 17 + s, y + 7, 3, 2, '#a8743f')
+  drawPersonHD(ctx, x, y, look, 1, 0, false, { pose: 'cook', t })
 }
 
-/** Roommate seated on the couch, reading. (x,y)=top-left of head. */
+/** Roommate seated on the couch, reading. (x,y)=top-left of the 20x32 box. */
 export function drawReader(ctx: Ctx, x: number, y: number, look: PersonLook, t: number): void {
-  ctx.save()
-  ctx.translate(Math.round(x), Math.round(y))
-  ctx.scale(2, 2)
-  box(ctx, 1, 5, 8, 5, look.shirt)
-  box(ctx, 1, 10, 9, 3, look.pants) // thighs
-  box(ctx, 8, 10, 3, 6, look.pants) // shins
-  box(ctx, 8, 15, 4, 1, '#e8e8e8') // socks
-  box(ctx, 2, 0, 6, 5, look.skin)
-  box(ctx, 2, 0, 6, 2, look.hair)
-  box(ctx, 6, 2, 1, 1, '#1a1410')
-  box(ctx, 6, 7, 5, 3, '#3a2d22') // book cover
-  const page = Math.floor(t / 2.5) % 2
-  box(ctx, 6 + page, 6, 4, 3, '#f4efe2')
-  box(ctx, 5, 6, 3, 2, lerpColor(look.shirt, '#000000', 0.2)) // forearm
-  ctx.restore()
+  drawPersonHD(ctx, x, y, look, 1, 0, false, { pose: 'read', seatH: 14, t })
 }
 
 // ---------------------------------------------------------------- India background

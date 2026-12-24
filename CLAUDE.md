@@ -101,3 +101,4 @@ Project skills are in `.claude/skills/`; `impeccable` and `ui-ux-pro-max` are in
 - All three acts playable end to end, including both ending paths (offer / retry) and ending unlock persistence.
 - Works with keyboard and touch.
 - `vercel.json` present; `README.md` covers controls and Vercel deployment.
+- **Hi-res canvas:** in v2 the backing store is 640x360 and the engine sets `ctx.setTransform(2,0,0,2,0,0)` before each render, so scene code still uses 320x180 logical units (`VIEW_W/VIEW_H`) and may use half pixels. Classic stays 320x180. `engine.syncResolution()` swaps on the fly; `fit()` fills the container in v2. `src/game/art4.ts` is the HD character rig (`drawPersonHD`, poses stand/cook/sit/read, `hb/hellipse/hline` helpers); `drawPerson` delegates to it in v2 and `PersonLook.hd` carries per-character style.

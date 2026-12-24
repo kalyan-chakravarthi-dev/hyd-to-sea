@@ -4,6 +4,8 @@
  * so output stays on the pixel grid. No images, no fillText.
  */
 import { VIEW_H, VIEW_W } from './engine'
+import { isV2 } from './version'
+import { drawPersonHD } from './art4'
 
 export type Ctx = CanvasRenderingContext2D
 
@@ -94,18 +96,35 @@ export function rng(seed: number): () => number {
 
 // ---------------------------------------------------------------- people
 
+/** v2 only: extra traits for the high-resolution character rig. */
+export interface HDStyle {
+  hair?: 'short' | 'bun' | 'long' | 'cap' | 'bald'
+  glasses?: boolean
+  long?: boolean
+  hat?: string
+  vest?: string
+  dupatta?: string
+  beard?: boolean
+  sleeves?: 'short' | 'long'
+  tie?: string
+  badge?: boolean
+  shoe?: string
+}
+
 export interface PersonLook {
   skin: string
   hair: string
   shirt: string
   pants: string
   pack?: string
+  hd?: HDStyle
 }
 
-export const STUDENT: PersonLook = { skin: '#c68a5a', hair: '#1c120c', shirt: '#2f7fb5', pants: '#2b2f45', pack: '#d9532b' }
+export const STUDENT: PersonLook = { skin: '#c68a5a', hair: '#1c120c', shirt: '#2f7fb5', pants: '#2b2f45', pack: '#d9532b', hd: { glasses: true, shoe: '#6b3f1d' } }
 
 /** Person drawn on a 10x16 grid at 2x (20x32 px). (x,y) = top-left. frame 0..3 walk cycle. */
 export function drawPerson(ctx: Ctx, x: number, y: number, look: PersonLook, facing: 1 | -1, frame: number, moving: boolean): void {
+  if (isV2()) return drawPersonHD(ctx, x, y, look, facing, frame, moving)
   ctx.save()
   ctx.translate(Math.round(x), Math.round(y))
   ctx.scale(2, 2)
@@ -125,12 +144,12 @@ export function drawPerson(ctx: Ctx, x: number, y: number, look: PersonLook, fac
   ctx.restore()
 }
 
-export const ROOMMATE: PersonLook = { skin: '#e0b48a', hair: '#7a4a1e', shirt: '#7fb069', pants: '#4a4a5a' }
-export const MOM: PersonLook = { skin: '#c68a5a', hair: '#2a1a12', shirt: '#c0392b', pants: '#a52f23' }
-export const VENDOR: PersonLook = { skin: '#b9794f', hair: '#1a1a1a', shirt: '#f2efe4', pants: '#4a4a3a' }
-export const OFFICER: PersonLook = { skin: '#d9a77a', hair: '#2a2a2a', shirt: '#25364f', pants: '#1c2535' }
-export const AGENT: PersonLook = { skin: '#b9794f', hair: '#14100c', shirt: '#c0392b', pants: '#2b2b38' }
-export const INTERVIEWER: PersonLook = { skin: '#c99870', hair: '#3a3a3a', shirt: '#4a4f6a', pants: '#26293a' }
+export const ROOMMATE: PersonLook = { skin: '#e0b48a', hair: '#7a4a1e', shirt: '#7fb069', pants: '#4a4a5a', hd: { shoe: '#e8e8e8' } }
+export const MOM: PersonLook = { skin: '#c68a5a', hair: '#2a1a12', shirt: '#c0392b', pants: '#a52f23', hd: { hair: 'bun', long: true, dupatta: '#7a1f1a', shoe: '#8a5a30' } }
+export const VENDOR: PersonLook = { skin: '#b9794f', hair: '#1a1a1a', shirt: '#f2efe4', pants: '#4a4a3a', hd: { beard: true } }
+export const OFFICER: PersonLook = { skin: '#d9a77a', hair: '#2a2a2a', shirt: '#25364f', pants: '#1c2535', hd: { hair: 'cap', hat: '#25364f', badge: true, tie: '#101826', shoe: '#14100c' } }
+export const AGENT: PersonLook = { skin: '#b9794f', hair: '#14100c', shirt: '#c0392b', pants: '#2b2b38', hd: { hair: 'cap', hat: '#c0392b', tie: '#f2efe4', shoe: '#14100c' } }
+export const INTERVIEWER: PersonLook = { skin: '#c99870', hair: '#3a3a3a', shirt: '#4a4f6a', pants: '#26293a', hd: { glasses: true, tie: '#8a2a2a', shoe: '#14100c' } }
 
 // ---------------------------------------------------------------- act 1 props
 

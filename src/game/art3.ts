@@ -5,6 +5,7 @@
 import { VIEW_H, VIEW_W } from './engine'
 import { FLOOR, box, lerpColor, rng, drawPerson, type Ctx, type PersonLook } from './art'
 import { drawGlow } from './art2'
+import { drawPersonHD } from './art4'
 
 // ---------------------------------------------------------------- primitives
 
@@ -149,24 +150,10 @@ export function drawStool(ctx: Ctx, x: number, base: number, c: string): void {
   box(ctx, x + 7, base - 7, 1, 7, lerpColor(c, '#000000', 0.3))
 }
 
-/** Seated person on a stool. facing = which way they look. */
+/** Seated person on a stool (high-res rig). facing = which way they look. */
 export function drawSitter(ctx: Ctx, x: number, base: number, look: PersonLook, facing: 1 | -1, t: number, seed: number): void {
   const sip = Math.floor(t * 0.6 + seed) % 3 === 0 && Math.floor(t * 4) % 2 === 0
-  ctx.save()
-  ctx.translate(Math.round(x), Math.round(base - 9))
-  ctx.scale(facing, 1)
-  ctx.translate(facing === 1 ? 0 : -9, 0)
-  ctx.scale(2, 2)
-  const sx = 0
-  box(ctx, sx + 4, 0, 3, 2, look.pants) // thigh
-  box(ctx, sx + 5, 2, 2, 4, look.pants) // shin down to the ground
-  box(ctx, sx + 5, 5, 3, 1, '#2a1a12') // shoe
-  box(ctx, sx, -5, 5, 5, look.shirt) // torso on the seat
-  box(ctx, sx + 1, -9, 4, 4, look.skin)
-  box(ctx, sx + 1, -9, 4, 2, look.hair)
-  box(ctx, sx + 3, sip ? -7 : -4, 3, 2, look.skin) // arm with glass
-  box(ctx, sx + 5, sip ? -8 : -5, 1, 2, '#f6e7b4')
-  ctx.restore()
+  drawPersonHD(ctx, x - 6, base - 31, look, facing, 0, false, { pose: 'sit', seatH: 9, sip, t })
 }
 
 // ---------------------------------------------------------------- Hyderabad street
@@ -398,11 +385,11 @@ export function drawStanchions(ctx: Ctx, xs: number[], base: number): void {
 }
 
 export const QUEUE_LOOKS: PersonLook[] = [
-  { skin: '#c68a5a', hair: '#1c120c', shirt: '#4a6fa5', pants: '#2b3556', pack: '#d9532b' },
-  { skin: '#b9794f', hair: '#2a1a12', shirt: '#9a78b8', pants: '#3a4a6a' },
-  { skin: '#c99870', hair: '#9a9a9a', shirt: '#b8995a', pants: '#7a4a3a' },
+  { skin: '#c68a5a', hair: '#1c120c', shirt: '#4a6fa5', pants: '#2b3556', pack: '#d9532b', hd: { glasses: true } },
+  { skin: '#b9794f', hair: '#2a1a12', shirt: '#9a78b8', pants: '#3a4a6a', hd: { hair: 'long' } },
+  { skin: '#c99870', hair: '#9a9a9a', shirt: '#b8995a', pants: '#7a4a3a', hd: { hair: 'bun', long: true } },
   { skin: '#d9a77a', hair: '#1a1a1a', shirt: '#f2efe4', pants: '#2b3556', pack: '#3a4a6a' },
-  { skin: '#b9794f', hair: '#14100c', shirt: '#a85a8a', pants: '#3a3a4a' },
+  { skin: '#b9794f', hair: '#14100c', shirt: '#a85a8a', pants: '#3a3a4a', hd: { hair: 'long' } },
 ]
 
 // ---------------------------------------------------------------- bedroom props
