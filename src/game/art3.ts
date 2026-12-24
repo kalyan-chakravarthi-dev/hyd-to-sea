@@ -158,19 +158,20 @@ export function drawSitter(ctx: Ctx, x: number, base: number, look: PersonLook, 
   ctx.translate(facing === 1 ? 0 : -9, 0)
   ctx.scale(2, 2)
   const sx = 0
-  box(ctx, sx, -10, 5, 5, look.shirt)
-  box(ctx, sx + 1, -15, 4, 4, look.skin)
-  box(ctx, sx + 1, -15, 4, 2, look.hair)
-  box(ctx, sx + 4, -6, 3, 2, look.pants) // thigh
-  box(ctx, sx + 6, -4, 2, 4, look.pants) // shin
-  box(ctx, sx + 4, sip ? -12 : -9, 3, 2, look.skin) // arm with glass
-  box(ctx, sx + 6, sip ? -13 : -10, 1, 2, '#f6e7b4')
+  box(ctx, sx + 4, 0, 3, 2, look.pants) // thigh
+  box(ctx, sx + 5, 2, 2, 4, look.pants) // shin down to the ground
+  box(ctx, sx + 5, 5, 3, 1, '#2a1a12') // shoe
+  box(ctx, sx, -5, 5, 5, look.shirt) // torso on the seat
+  box(ctx, sx + 1, -9, 4, 4, look.skin)
+  box(ctx, sx + 1, -9, 4, 2, look.hair)
+  box(ctx, sx + 3, sip ? -7 : -4, 3, 2, look.skin) // arm with glass
+  box(ctx, sx + 5, sip ? -8 : -5, 1, 2, '#f6e7b4')
   ctx.restore()
 }
 
 // ---------------------------------------------------------------- Hyderabad street
 
-export function drawChaiStallV2(ctx: Ctx, x: number, base: number, t: number): void {
+export function drawChaiStallV2(ctx: Ctx, x: number, base: number, t: number, behindCounter?: () => void): void {
   // raised plinth + steps
   box(ctx, x - 6, base - 3, 104, 3, '#8a7d68')
   box(ctx, x - 6, base - 3, 104, 1, '#a89a82')
@@ -212,6 +213,7 @@ export function drawChaiStallV2(ctx: Ctx, x: number, base: number, t: number): v
   const s = Math.floor(t * 4) % 4
   box(ctx, x + 27 + (s % 2), base - 38 - s * 2, 2, 2, 'rgba(255,255,255,0.6)')
   box(ctx, x + 25 - (s % 2), base - 44 - s, 2, 2, 'rgba(255,255,255,0.4)')
+  behindCounter?.()
   // wooden counter
   box(ctx, x + 32, base - 24, 52, 22, '#9a6a3a')
   box(ctx, x + 30, base - 26, 56, 3, '#b8824a')

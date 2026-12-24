@@ -135,7 +135,7 @@ export class IndiaScene extends WalkScene {
     // street-front: apartment block, chai stall, tree + customers, shops
     drawElecBox(ctx, sx(306), FLOOR)
     drawHouse(ctx, sx(330), FLOOR, 104, 74, '#c8978a', '#7a5a50', 910, { tank: true, balcony: true, ac: true, lit: 0.4 })
-    drawChaiStallV2(ctx, sx(442), FLOOR, t)
+    drawChaiStallV2(ctx, sx(442), FLOOR, t, () => drawPerson(ctx, sx(498), FLOOR - 52, VENDOR, -1, 0, false))
     drawTree(ctx, sx(572), FLOOR, 58, '#6f7a3a', '#8e9a4a', '#4e5a2a')
     drawStool(ctx, sx(538), FLOOR, '#d9606a')
     drawStool(ctx, sx(556), FLOOR, '#4fa88a')
@@ -144,7 +144,6 @@ export class IndiaScene extends WalkScene {
     drawSitter(ctx, sx(539), FLOOR, a, 1, t, 1)
     drawSitter(ctx, sx(558), FLOOR, b, -1, t, 2)
     drawSitter(ctx, sx(574), FLOOR, c, -1, t, 3)
-    drawPerson(ctx, sx(500), FLOOR - 40, VENDOR, -1, 0, false) // vendor behind the counter
     drawShopV2(ctx, sx(598), FLOOR, 70, 78, '#7aa89a', '#c8503a', '#e8c8a0', t, 31, VENDOR)
     drawShutterShop(ctx, sx(674), FLOOR, 56, 68, '#b8885a')
     drawDog(ctx, sx(742), FLOOR, t)
