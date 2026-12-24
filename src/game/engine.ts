@@ -291,10 +291,10 @@ export class Particles {
     this.items = this.items.filter((p) => p.life > 0)
   }
 
-  render(ctx: CanvasRenderingContext2D): void {
+  render(ctx: CanvasRenderingContext2D, ox = 0, oy = 0): void {
     for (const p of this.items) {
       ctx.fillStyle = p.color
-      ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size)
+      ctx.fillRect(Math.round(p.x - ox), Math.round(p.y - oy), p.size, p.size)
     }
   }
 }
@@ -371,6 +371,7 @@ export class Engine {
   private fade = 0
   private fadeDir: 0 | 1 | -1 = 0
   private pendingScene: string | null = null
+  private hitstopT = 0
 
   constructor() {
     this.canvas = document.createElement('canvas')
@@ -427,6 +428,11 @@ export class Engine {
     if (!p) this.last = performance.now()
     this.input.reset()
     this.emit({ type: 'pause', paused: p })
+  }
+
+  /** v2 juice: freeze scene updates for a few frames on impact (rendering continues). */
+  hitstop(seconds: number): void {
+    this.hitstopT = Math.max(this.hitstopT, seconds)
   }
 
   // -- scenes & events
@@ -500,6 +506,14 @@ export class Engine {
     this.last = now
     this.acc += dt
     while (this.acc >= STEP) {
+      if (this.hitstopT > 0) {
+        // frozen: only the fade and the shake timer keep running
+        this.hitstopT -= STEP
+        this.camera.update(STEP)
+        this.stepFade(STEP)
+        this.acc -= STEP
+        continue
+      }
       this.scene?.update(STEP, this)
       this.camera.update(STEP)
       this.particles.update(STEP)

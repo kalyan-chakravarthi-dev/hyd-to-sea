@@ -3,6 +3,7 @@ import { sfx } from '../game/audio'
 import type { DialogueRunner } from '../game/dialogue'
 import { Icon } from './Icon'
 import { Key, useHotkeys } from './common'
+import { isV2 } from '../game/version'
 
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 
@@ -28,7 +29,7 @@ export function Dialogue(props: { runner: DialogueRunner; onDone: (openAfter: st
       if (shownRef.current >= text.length) return
       shownRef.current++
       setShown(shownRef.current)
-      if (shownRef.current % 2 === 0 && text[shownRef.current - 1] !== ' ') sfx.blip(pitch)
+      if (shownRef.current % 2 === 0 && text[shownRef.current - 1] !== ' ') (isV2() ? sfx.blipRole(runner.npcId, pitch) : sfx.blip(pitch))
     }, 24)
     return () => window.clearInterval(id)
   }, [text, pitch])

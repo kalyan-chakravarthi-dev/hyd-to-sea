@@ -236,6 +236,30 @@ class Sound {
     this.tone({ type: 'square', freq: f, dur: 0.045, vol: 0.035, bus: this.uiBus })
   }
 
+  /** v2: per-role dialogue voice so each speaker sounds like a different person. */
+  blipRole(role: string, pitch = 1): void {
+    const j = Math.random() * 0.12
+    switch (role) {
+      case 'mom': // warm, soft, a little sing-song
+        this.tone({ type: 'triangle', freq: (330 + j * 400) * pitch, freqEnd: 300 * pitch, dur: 0.07, vol: 0.06, bus: this.uiBus })
+        break
+      case 'roommate': // casual, mid, slightly bouncy
+        this.tone({ type: 'square', freq: (250 + j * 300) * pitch, freqEnd: 280 * pitch, dur: 0.05, vol: 0.03, bus: this.uiBus })
+        break
+      case 'agent': // bright and clipped
+        this.tone({ type: 'square', freq: (520 + j * 300) * pitch, dur: 0.03, vol: 0.028, bus: this.uiBus })
+        break
+      case 'customs': // low and gruff
+        this.tone({ type: 'sawtooth', freq: (130 + j * 150) * pitch, freqEnd: 105, dur: 0.07, vol: 0.035, bus: this.uiBus })
+        break
+      case 'interviewer': // flat, even, precise
+        this.tone({ type: 'sine', freq: 392 * pitch, dur: 0.06, vol: 0.06, bus: this.uiBus })
+        break
+      default:
+        this.blip(pitch)
+    }
+  }
+
   click(): void {
     this.tone({ type: 'square', freq: 880, freqEnd: 660, dur: 0.03, vol: 0.04, bus: this.uiBus })
   }
@@ -321,6 +345,39 @@ class Sound {
   seatbelt(): void {
     this.tone({ type: 'sine', freq: 880, dur: 0.5, vol: 0.08, attack: 0.01 })
     this.tone({ type: 'sine', freq: 660, dur: 0.6, vol: 0.08, attack: 0.01, delay: 0.1 })
+  }
+
+  // ------------------------------------------------------------ v2 juice
+
+  /** Rubber stamp thunk onto paper. */
+  stamp(): void {
+    this.tone({ type: 'sine', freq: 120, freqEnd: 48, dur: 0.16, vol: 0.2 })
+    this.noise({ dur: 0.09, vol: 0.12, type: 'lowpass', freq: 900, q: 0.6 })
+    this.noise({ dur: 0.05, vol: 0.05, type: 'highpass', freq: 2600, delay: 0.015 })
+  }
+
+  /** Keyring jingle at the apartment door. */
+  keys(): void {
+    ;[2637, 3136, 2349, 3520].forEach((f, i) => this.tone({ type: 'triangle', freq: f * (0.98 + Math.random() * 0.04), dur: 0.12, vol: 0.045, delay: i * 0.045 }))
+    this.noise({ dur: 0.1, vol: 0.03, type: 'highpass', freq: 5000, delay: 0.02 })
+  }
+
+  /** Foot into a puddle. */
+  splash(): void {
+    this.noise({ dur: 0.18, vol: 0.12, type: 'bandpass', freq: 1400, freqEnd: 500, q: 0.8 })
+    this.noise({ dur: 0.06, vol: 0.06, type: 'highpass', freq: 3500, delay: 0.02 })
+    this.tone({ type: 'sine', freq: 520, freqEnd: 180, dur: 0.1, vol: 0.05 })
+  }
+
+  /** One split-flap tick. */
+  flap(): void {
+    this.noise({ dur: 0.012, vol: 0.035, type: 'highpass', freq: 3000 })
+  }
+
+  /** Heavy touchdown thump. */
+  thud(): void {
+    this.tone({ type: 'sine', freq: 90, freqEnd: 40, dur: 0.25, vol: 0.2 })
+    this.noise({ dur: 0.2, vol: 0.1, type: 'lowpass', freq: 400 })
   }
 
   // ------------------------------------------------------------ stingers

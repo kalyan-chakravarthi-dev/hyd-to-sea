@@ -4,6 +4,8 @@ import {
   drawStreetLamp, drawSuitcase, drawWindow, skyBands, type Ctx,
 } from '../art'
 import { drawText } from '../pixelFont'
+import { isV2 } from '../version'
+import { drawCharminar, drawDustShaft, drawGlow, drawPowerLines } from '../art2'
 import { game } from '../state'
 import { sfx, type Surface } from '../audio'
 import { STUDY_ENERGY } from '../minigames/Flashcards'
@@ -75,10 +77,32 @@ export class IndiaScene extends WalkScene {
       const w = 26 + ((i * 7) % 18)
       drawBuilding(ctx, i * 60 - Math.round(ox * 0.3) - 20, FLOOR, w, 48 + ((i * 13) % 30), p.far, '#ffd98a', 100 + i)
     }
+    if (isV2()) {
+      // v2: Charminar hangs in the haze behind the nearer blocks
+      drawCharminar(ctx, 170 - Math.round(ox * 0.15), FLOOR, '#c98240', '#e0a05c', '#94521f')
+    }
     for (let i = 0; i < 10; i++) {
       const w = 34 + ((i * 11) % 20)
       drawBuilding(ctx, i * 96 - Math.round(ox * 0.6) - 30, FLOOR, w, 38 + ((i * 17) % 26), p.mid, '#ffe3a0', 200 + i)
     }
+    if (isV2()) drawPowerLines(ctx, ox, engine.time, 0.85, '#3a2414', '#4a2c18')
+  }
+
+  protected drawForeground(ctx: Ctx, engine: Engine): void {
+    if (!isV2()) return
+    const t = engine.time
+    const sx = (x: number) => Math.round(x - engine.camera.ox)
+    if (sx(ROOM_W) <= 0) return
+    // late-afternoon light pours through the window and catches the dust
+    drawDustShaft(ctx, sx(214), 28, 34, 30, t)
+    // the laptop screen throws a little cool light over the desk
+    drawGlow(ctx, sx(203), FLOOR - 24, 16, '111, 208, 255', 0.22)
+    // warm wash over the room
+    ctx.save()
+    ctx.globalCompositeOperation = 'lighter'
+    ctx.fillStyle = 'rgba(255, 160, 60, 0.05)'
+    ctx.fillRect(Math.max(0, sx(0)), 0, Math.max(0, Math.min(VIEW_W, sx(ROOM_W)) - Math.max(0, sx(0))), FLOOR)
+    ctx.restore()
   }
 
   protected drawWorld(ctx: Ctx, engine: Engine): void {

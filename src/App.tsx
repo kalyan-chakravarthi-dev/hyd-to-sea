@@ -22,6 +22,8 @@ import { Boss } from './ui/Boss'
 import { Ending } from './ui/Ending'
 import { TouchControls } from './ui/TouchControls'
 import { TitleActions } from './ui/TitleActions'
+import { VersionSwitch } from './ui/VersionToggle'
+import { VERSION_NAMES, isV2, toggleVersion } from './game/version'
 
 const SCENES: Record<string, () => Scene> = {
   title: () => new TitleScene(),
@@ -43,6 +45,8 @@ export default function App() {
   const [overlay, setOverlay] = useState<Overlay>({ kind: 'none' })
   const overlayRef = useRef(overlay)
   const touchRef = useRef(false)
+  const [verToast, setVerToast] = useState('')
+  const verTimer = useRef(0)
   const [sceneName, setSceneName] = useState('title')
   const muted = useSyncExternalStore(sfx.subscribe, () => sfx.muted)
   const chapter = useGameState().chapter
@@ -112,7 +116,7 @@ export default function App() {
       } else if (e.type === 'custom' && e.name === 'open') {
         const d = e.data as { kind: string; npc?: string }
         if (d.kind === 'dialogue' && d.npc) show({ kind: 'dialogue', runner: new DialogueRunner(d.npc) })
-        else show({ kind: d.kind } as Overlay)
+        else show(d as Overlay)
       }
     })
     engine.start()
@@ -138,6 +142,17 @@ export default function App() {
     const unlock = () => sfx.unlock()
     window.addEventListener('pointerdown', unlock)
     window.addEventListener('keydown', unlock)
+    // V flips between Classic and Enhanced, instantly, in any scene
+    const ver = (ev: KeyboardEvent) => {
+      if (ev.code !== 'KeyV' || ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey) return
+      if ((ev.target as HTMLElement)?.tagName === 'INPUT') return
+      const v = toggleVersion()
+      sfx.click()
+      setVerToast(VERSION_NAMES[v])
+      window.clearTimeout(verTimer.current)
+      verTimer.current = window.setTimeout(() => setVerToast(''), 1400)
+    }
+    window.addEventListener('keydown', ver)
     // M toggles sound
     const mute = (ev: KeyboardEvent) => {
       if (ev.code === 'KeyM' && !ev.repeat && (ev.target as HTMLElement)?.tagName !== 'INPUT') sfx.toggleMute()
@@ -155,6 +170,8 @@ export default function App() {
       window.removeEventListener('pointerdown', unlock)
       window.removeEventListener('keydown', unlock)
       window.removeEventListener('keydown', mute)
+      window.removeEventListener('keydown', ver)
+      window.clearTimeout(verTimer.current)
       document.removeEventListener('click', click, true)
       sfx.stopAmbience()
       window.removeEventListener('keydown', key)
@@ -181,6 +198,16 @@ export default function App() {
             <HudControls bag={!touch} onInventory={() => show({ kind: 'inventory' })} muted={muted} onToggleMute={() => sfx.toggleMute()} />
           </div>
         )}
+        {sceneName === 'title' && overlay.kind === 'none' && (
+          <div className="absolute right-1 top-1 z-10">
+            <VersionSwitch />
+          </div>
+        )}
+        {verToast && (
+          <div role="status" className="px-panel t-label pointer-events-none absolute left-1/2 top-2 z-40 -translate-x-1/2 px-3 py-2">
+            {verToast} mode
+          </div>
+        )}
         {touch && sceneName === 'title' && overlay.kind === 'none' && <TitleActions input={() => engineRef.current?.input} />}
         {overlay.kind === 'dialogue' && (
           <Dialogue
@@ -200,6 +227,7 @@ export default function App() {
           <Visa
             onDone={(passed) => {
               close()
+              if (passed && isV2()) sfx.stamp() // VISA APPROVED thunk
               if (passed) goto('airport')
             }}
           />

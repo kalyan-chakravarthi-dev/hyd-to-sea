@@ -76,6 +76,12 @@ All sound lives in `src/game/audio.ts` (`sfx` singleton, synthesized, no files).
 - Save schema in `localStorage` is versioned under a single key; load defensively (corrupt/missing data falls back to a new game).
 - Don't commit `node_modules/` or `dist/`.
 
+## v2 "Enhanced" mode
+- `src/game/version.ts`: `isV2()`, `setVersion`, `toggleVersion`, `subscribe`; key `hydsea.version`; `?v=1|2` overrides (and persists); default 2. Same save, scenes and flags in both versions, so it flips live (`V`, HUD sparkle button, title toggle).
+- Every v2 effect sits behind `isV2()`; v1 draw paths stay as they were. New procedural art lives in `src/game/art2.ts` (icon bubbles, `drawStudentV2`, Charminar, power lines + pigeons, pines, mist, reflections, puddles, dust shafts, glows, `SplitFlap`, cabin window). Mockups in `design/v2-refs/` are gitignored.
+- Juice: `engine.hitstop(s)`, `camera.shake`, `sfx.stamp/keys/splash/flap/thud/blipRole`. Passport ending is `src/ui/Passport.tsx` (stamps use flags `visaApproved`, `landedSeaTac` (new, set on arrival at Sea-Tac in both versions), `cookCount >= 1`, and the win).
+- Dev: in `npm run dev`, `window.__hs.engine.emit({type:'custom',name:'open',data:{kind:'ending',win:true,fresh:[]}})` opens the ending.
+
 ## Skills: when to use each
 Project skills are in `.claude/skills/`; `impeccable` and `ui-ux-pro-max` are installed globally. Invoke the matching skill at the start of each phase below, and say which one you are applying. They are generic guides: this file's spec wins on any conflict (raw Canvas 2D, not Phaser/PixiJS).
 

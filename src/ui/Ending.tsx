@@ -3,9 +3,12 @@ import { ENDINGS } from '../game/endings'
 import { formatMoney } from '../game/state'
 import { Icon } from './Icon'
 import { useGameState } from './common'
+import { Passport } from './Passport'
+import { useVersion } from './VersionToggle'
 
 export function Ending(props: { win: boolean; newlyUnlocked: string[]; onRetry: () => void; onRestart: () => void }) {
   const s = useGameState()
+  const v2 = useVersion() === 2
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => ref.current?.focus(), [])
   return (
@@ -19,6 +22,11 @@ export function Ending(props: { win: boolean; newlyUnlocked: string[]; onRetry: 
             ? 'From Hyderabad to Bellevue. The pressure cooker, the long flight, the rain, and the whiteboard. You made it.'
             : 'The interview did not go your way, but every engineer fails a round or two. Regroup and go again.'}
         </p>
+        {v2 && (
+          <div className="mb-4">
+            <Passport win={props.win} />
+          </div>
+        )}
         <ul className="t-body c-dim mb-4 flex flex-wrap justify-center gap-x-5 gap-y-1">
           <li className="tnum">Day {s.day}</li>
           <li className="tnum flex items-center gap-1.5">

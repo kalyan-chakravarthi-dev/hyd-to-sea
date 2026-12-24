@@ -1,6 +1,7 @@
 import { CHAPTER_NAMES, MAX_ENERGY, formatMoney } from '../game/state'
 import { useGameState } from './common'
 import { Icon, type IconName } from './Icon'
+import { VersionButton } from './VersionToggle'
 
 function Stat(props: { icon: IconName; label: string; value: string; short?: string; tone?: 'bad' }) {
   return (
@@ -16,6 +17,7 @@ function Stat(props: { icon: IconName; label: string; value: string; short?: str
 export function HudControls(props: { onInventory: () => void; muted: boolean; onToggleMute: () => void; bag?: boolean }) {
   return (
     <div className="flex items-center gap-2">
+      <VersionButton />
       <button className="px-btn icon-btn" onClick={props.onToggleMute} aria-pressed={props.muted} aria-label={props.muted ? 'Sound off. Turn on' : 'Sound on. Turn off'} title="Sound (M)">
         <Icon name={props.muted ? 'mute' : 'sound'} size={22} />
       </button>

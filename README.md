@@ -52,9 +52,14 @@ npm run preview   # serve the production build
 | Interact | `E` / `Enter` | Use |
 | Inventory | `I` | Bag |
 | Mute | `M` | speaker button |
+| Classic / Enhanced | `V` | sparkle button |
 | New game (title) | `N` | New game |
 
 Touch controls appear on touch devices (or add `?touch=1`). In panels, number keys `1`–`4` pick answers.
+
+### Classic vs Enhanced
+
+Two looks, one game and one save. **Enhanced** (default) adds bobbing icon bubbles over interactables, a bespectacled student who tires below 25 energy and wears a jacket outdoors, a roommate who cooks then reads on the couch, Charminar / power-line / pigeon parallax in Hyderabad, pines, mist, puddles and wet-road reflections in Bellevue, dust shafts, a darkening Bellevue as days pass, a split-flap departure board, a cabin-window flight view, camera shake / hitstop, extra sounds, and a stamped-passport ending. **Classic** is the original v1. Switch instantly with `V`, the sparkle button in the HUD, or the toggle on the title screen; `?v=1` or `?v=2` forces one (and is remembered under `hydsea.version`).
 
 Progress and unlocked endings save in your browser (`localStorage`).
 

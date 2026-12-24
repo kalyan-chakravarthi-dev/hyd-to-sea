@@ -16,6 +16,7 @@ const ICONS = {
   left: ['....X...', '...XX...', '..XXX...', '.XXXXXXX', '.XXXXXXX', '..XXX...', '...XX...', '....X...'],
   right: ['...X....', '...XX...', '...XXX..', 'XXXXXXX.', 'XXXXXXX.', '...XXX..', '...XX...', '...X....'],
   up: ['...XX...', '..XXXX..', '.XXXXXX.', 'XXXXXXXX', '...XX...', '...XX...', '...XX...', '...XX...'],
+  sparkle: ['...XX...', '...XX...', '..XXXX..', 'XXXXXXXX', 'XXXXXXXX', '..XXXX..', '...XX...', '...XX...'],
   lock: ['..XXXX..', '.X....X.', '.X....X.', 'XXXXXXXX', 'XXX..XXX', 'XXX..XXX', 'XXXXXXXX', 'XXXXXXXX'],
 } as const
 
