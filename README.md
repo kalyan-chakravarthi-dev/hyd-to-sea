@@ -65,3 +65,7 @@ Progress and unlocked endings save in your browser (`localStorage`).
 - `src/game/` engine, scenes, mini-games, audio, procedural art
 - `src/ui/` React HUD, dialogue, panels, touch controls
 - `src/data/story.json` dialogue, items, questions
+
+## License
+
+[MIT](LICENSE)
